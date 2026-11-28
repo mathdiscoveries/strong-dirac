@@ -7,7 +7,14 @@
     "StrongDiracChallenge.familyA_deficit_five_halves",
     "StrongDiracChallenge.familyB_deficit_five_halves",
     "StrongDiracChallenge.familyC_deficit_five_halves",
-    "StrongDiracChallenge.refutes_grunbaum_2010"
+    "StrongDiracChallenge.refutes_grunbaum_2010",
+    "StrongDiracChallenge.thm_half",
+    "StrongDiracChallenge.thm_knights",
+    "StrongDiracChallenge.familyA_odd_rational_exact",
+    "StrongDiracChallenge.exists_rational_euclidean_embedding",
+    "StrongDiracChallenge.r15_2_1_rational_tight",
+    "StrongDiracChallenge.projLineCount_le_of_certifyTarget",
+    "StrongDiracChallenge.projLineCount_erase_eq_of_collinear"
   ],
   "definition_names": [],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]

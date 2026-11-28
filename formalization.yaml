@@ -4,33 +4,22 @@ version: "v0.4"
 project:
   name: "Planar Point Sets with at Most floor(n/2) Lines Through Every Point for All n >= 8 and an Infinite Refutation of Grunbaum's 2010 Conjecture"
   description: >-
-    Unconditional Lean 4 + Mathlib formalization in the Euclidean plane R^2 proving:
-    (1) every n >= 8 admits a non-collinear n-point set with every point incident to
-    at most floor(n/2) connecting lines (self-contained across all 12 residue classes
-    modulo 12, reconstructing Felsner's family for several classes and adding an explicit
-    8-deletion construction for n = 12k + 11, k >= 2); (2) three infinite straight-line
-    knight-lattice families with deficit 5/2 below n/2 (n = 60s + 53 and n = 60s + 69
-    for all s >= 0, and n = 60s + 61 for all s >= 1); and (3) a refutation of
-    Grunbaum's 2010 conjecture G(n) = 2 * floor(n/4) by at least 2 across four
-    infinite congruence classes modulo 60. Companion write-ups and logged prior-work
-    searches (arXiv, CORE, Google Scholar as of 2026-11-22, and surveys through
-    2025) are published at mathdiscoveries.org/results/few-lines-through-every-point;
-    neither the
-    n = 12k + 11 construction nor infinite straight-line families with deficit > 3/2
-    were found in those logged searches; most of the print monographs
-    remain unread.
-    Coverage by this package's Palomar comparison: none of the companion
-    paper's 7 main results is compared in Lean in full, and 3 are compared in
-    part, all over the reals: Theorem 1 (the bound floor(n/2) for every
-    n >= 8 and its odd case, not the exact maximum 6j + 5 of the rational grid
-    S_K); Theorem 2 (5 of its 12 classes modulo 60: the odd classes 53, 9 and
-    1 with exact maximum (n - 5)/2, and the even classes 52 and 8 with an
-    upper bound only); Proposition 3 (family A, without its rationality
-    claim). This package's Lean library proves Theorems 1 and 2 and
-    Proposition 3 as stated, with their rational configurations and
-    exact maxima (StrongDirac.ExactEqualities: thm_half, thm_knights,
-    familyA_odd_rational_exact), and Lemmas 4, 5, 6 and 7, but compares
-    only the parts above; Conjecture 8 is open and not counted.
+    Lean 4 + Mathlib formalization of all 7 main results in R^2 and RP^2:
+    every n >= 8 admits a non-collinear n-point set with at most floor(n/2)
+    connecting lines per point, with rational punctured grids S_K attaining
+    exact maximum 6j + 5 for n = 12j + 11 (j >= 2); twelve rational classes
+    mod 60 refute Grunbaum's 2010 conjecture G(n) = 2*floor(n/4) with exact
+    maxima G(n) - 2 (n >= 68) and G(n) - 1 (n >= 124), including Family A(s)
+    (s >= 0, n = 60s + 53, exact 30s + 24); plus rational
+    projective-to-Euclidean embedding, interval-hull certificate soundness, and
+    collinear deletion preservation.
+    Main results: 7 of 7 in pure-kernel Lean 4 (100%, all 7 compared in
+    Palomar; 0 certificate-only, 0 written-only; Conjecture 8 open and not
+    counted). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%).
+    AI research agents built and directed by Tyler B. Hughes generated and
+    checked this work; no human mathematician has yet refereed the proof.
+    Companion paper, verification archive, and prior-work search logs:
+    https://mathdiscoveries.org/results/few-lines-through-every-point.
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -60,9 +49,9 @@ sources:
       point for every n >= 8, and reports constructions for even n >= 8,
       n = 4k + 9 and n = 12k + 15 (k >= 0) and for n = 11, with Felsner's
       arrangement for n = 12k + 19; n = 12k + 23 is left open.
-      dirac_counterexample_all_ge_8 proves these cases again, self-contained;
-      the configurations it shares with these authors are credited on the
-      2011 entry (next).
+      dirac_counterexample_all_ge_8 and thm_half prove these cases again,
+      self-contained; the configurations they share with these authors are
+      credited on the 2011 entry (next).
   - title: "Arrangements of n Points whose Incident-Line-Numbers are at most n/2"
     authors:
       - "Jin Akiyama"
@@ -104,9 +93,10 @@ sources:
       different parent
       (Grunbaum 2009 entry), and at n = 35 and 47 the package's witnesses
       have points on 17 and 23 lines, where theirs have at most 16 and 22.
-      dirac_counterexample_all_ge_8 thus proves the bound on their range
-      again, with their configuration at n = 11, and also at n = 12k + 11,
-      k >= 4, which the paper leaves open (p. 325).
+      dirac_counterexample_all_ge_8 and thm_half thus prove the bound on their
+      range again, with their configuration at n = 11, and also at
+      n = 12k + 11, k >= 4 (with exact rational maximum 6k + 5 in thm_half and
+      r15_2_1_rational_tight), which the paper leaves open (p. 325).
   - title: "Geometric Graphs and Arrangements: Some Chapters from Combinatorial Geometry"
     authors:
       - "Stefan Felsner"
@@ -155,9 +145,9 @@ sources:
       8-deletions are not listed in the sources read.
   - title: "Research Problems in Discrete Geometry"
     authors:
-      - "Peter Brass"
+      - "Peter Braß"
       - "William O. J. Moser"
-      - "Janos Pach"
+      - "János Pach"
     id: "https://doi.org/10.1007/0-387-29929-7"
     type: book
     location: "Springer (2005), Section 7.3, p. 313"
@@ -182,9 +172,11 @@ sources:
     note: >-
       Full eight-page author manuscript read. Grunbaum's own contributions
       used here are his conjectured bound G(n) = 2 * floor(n/4) for all
-      sufficiently large n, which refutes_grunbaum_2010 refutes by at least 2
-      across four infinite congruence classes modulo 60, and his table of the
-      smallest known t(n) (p. 8). His account of Felsner's even-parameter
+      sufficiently large n, which thm_knights refutes across twelve infinite
+      rational congruence classes modulo 60 (exact G(n) - 2 in six classes for
+      n >= 68 and exact G(n) - 1 in six classes for n >= 124) and
+      refutes_grunbaum_2010 refutes by at least 2 across four classes, and his
+      table of the smallest known t(n) (p. 8). His account of Felsner's even-parameter
       family, pp. 4-5, with his interpretation of it for n = 19 (Figure 3),
       is the read account from which felsnerSet and its deletions were
       reconstructed; Lund, Purdy and Smith (2014), Section 2, give the
@@ -256,9 +248,9 @@ sources:
       (Akiyama et al. 2011, p. 322, Table 1, and Lemmas C and D, read), an
       arrangement of n lines with r*(A) = r is a non-collinear set of n
       points with every point on at most r connecting lines. At these six
-      sizes the compared statements dirac_counterexample_all_odd_ge_9 (and
-      dirac_counterexample_all_ge_8, the same bound at odd n) state only at
-      most (n - 1)/2 = 4, 7, 9, 12, 15, 18 connecting lines: Grunbaum's
+      sizes the compared statements dirac_counterexample_all_odd_ge_9,
+      dirac_counterexample_all_ge_8, and thm_half (first conjunct) state only
+      at most (n - 1)/2 = 4, 7, 9, 12, 15, 18 connecting lines: Grunbaum's
       value equals this at n = 9 and is smaller (stronger) at n = 15, 19,
       25, 31 and 37, so his configurations already establish the compared
       bound at all six sizes. The witnesses the library uses, and what it
@@ -303,10 +295,10 @@ sources:
       perspective with the nth point." The paper states these values without
       a written verification. For even n this is a non-collinear set of n
       points with every point on at most n/2 connecting lines, the existence
-      bound that dirac_counterexample_all_ge_8 proves again for even n >= 8 by
-      different constructions (none of its even witnesses has n - 1 points
-      on two lines, as these configurations do; checked for n <= 50); the
-      credit is limited to that even bound. The
+      bound that dirac_counterexample_all_ge_8 and thm_half prove again for
+      even n >= 8 by different constructions (none of their even witnesses has
+      n - 1 points on two lines, as these configurations do; checked for
+      n <= 50); the credit is limited to that even bound. The
       odd configurations give (n + 1)/2, weaker than the package's odd bound
       (n - 1)/2, and are not credited. The conjecture itself is a different
       statement and is not proved here.
@@ -322,9 +314,9 @@ sources:
       for X_n of "n = 4k, k >= 2, points distributed on the lines p, q, r",
       states "Any point of X_n u {O} belongs to at most n/2 lines spanned by
       X_n u {O}": a non-collinear set of 4k + 1 points with every point on at
-      most 2k connecting lines. dirac_counterexample_all_odd_ge_9 and
-      dirac_counterexample_all_ge_8 prove that bound again at the sizes
-      4k + 1, k >= 2, by their own constructions.
+      most 2k connecting lines. dirac_counterexample_all_odd_ge_9,
+      dirac_counterexample_all_ge_8, and thm_half prove that bound again at the
+      sizes 4k + 1, k >= 2, by their own constructions.
   - title: "On Dirac and Motzkin problem in discrete geometry"
     authors:
       - "Jan Florek"
@@ -353,8 +345,9 @@ sources:
       every point on at most 22 connecting lines, a single size with
       deficit 7/2 (below the bound 25 that dirac_counterexample_all_ge_8
       proves at n = 51, and below Grunbaum's 2 * floor(51/4) = 24). The
-      paper does not discuss Dirac's problem; n = 51 is outside the four
-      residue classes of refutes_grunbaum_2010.
+      paper does not discuss Dirac's problem; n = 51 is outside the twelve
+      residue classes of thm_knights and the four residue classes of
+      refutes_grunbaum_2010.
   - title: "A pseudoline counterexample to the strong Dirac conjecture"
     authors:
       - "Ben Lund"
@@ -409,9 +402,11 @@ sources:
     author_endorsement: participated
     note: >-
       The companion paper. It states and proves in writing every compared
-      statement of this package (Theorem 1, Theorem 2(1), Proposition 3 and
-      Table 1 rows A, B and C), and the Lean work formalizes them; the
-      formalization presents no result that the paper does not. The 11
+      statement of this package — all 7 of 7 main results (Theorems 1 and 2,
+      Proposition 3, and Lemmas 4, 5, 6, and 7) together with Table 1 rows A,
+      B, and C and the earlier v2 Euclidean comparison statements — and the
+      Lean work formalizes them; the formalization presents no result that the
+      paper does not. The 11
       residue classes of Akiyama, Ito, Kobayashi and Nakamura are printed
       prior work, listed above; the proof of them here is a second proof,
       which uses their configuration at n = 11 (x11Pts).
@@ -435,12 +430,18 @@ related_formalizations: []
 
 status:
   scope: >-
-    Unconditionally proved in Lean 4 + Mathlib over R x R with standard axioms
-    only (zero sorry, zero native_decide): dirac_counterexample_all_ge_8 (all
-    n >= 8), dirac_counterexample_all_odd_ge_9 (all odd n >= 9), exact
-    deficit-5/2 straight-line families for n = 60s + 53 (s >= 0), 60s + 69
-    (s >= 0), and 60s + 61 (s >= 1), and refutes_grunbaum_2010 across four
-    infinite classes modulo 60.
+    Unconditionally proved in Lean 4 + Mathlib over R x R and RP^2 with
+    standard axioms only (zero sorry, zero native_decide). Main results: 7 of 7
+    in pure-kernel Lean 4 (100%, all 7 compared in Palomar; 0 certificate-only,
+    0 written-only; Conjecture 8 open and not counted). Abstract claims: 6 of 6
+    in pure-kernel Lean 4 (100%). Compares all 7 main results of the companion
+    paper (thm_half, thm_knights, familyA_odd_rational_exact,
+    exists_rational_euclidean_embedding, r15_2_1_rational_tight,
+    projLineCount_le_of_certifyTarget, projLineCount_erase_eq_of_collinear)
+    alongside all 6 earlier v2 Euclidean comparison theorems
+    (dirac_counterexample_all_ge_8, dirac_counterexample_all_odd_ge_9,
+    familyA_deficit_five_halves, familyB_deficit_five_halves,
+    familyC_deficit_five_halves, refutes_grunbaum_2010).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -452,8 +453,10 @@ automation:
       framework: "AI research agent pipeline built and directed by Tyler B. Hughes"
       tool_setup: >-
         Autonomous builder, adversarial falsifier, and reviewer agents
-        discovered the constructions and formalized them in Lean 4 + Mathlib. The library contains 231 audited
-        declarations; the Palomar comparison selects six theorems.
+        discovered the constructions and formalized them in Lean 4 + Mathlib.
+        The library contains 231 audited declarations; the Palomar comparison
+        verifies 13 theorems covering all 7 of 7 main results of the companion
+        paper plus all 6 earlier v2 comparison statements.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -467,7 +470,7 @@ automation:
     mathematician has yet refereed the proof.
 
 fidelity:
-  divergences: ""
+  divergences: "None: all 7 of 7 main results of the companion paper (Theorems 1 and 2, Proposition 3, and Lemmas 4-7) are compared in Challenge.lean at exact statement fidelity, alongside the 6 preserved v2 Euclidean comparison statements."
 
 review:
   status: agent-reviewed
@@ -481,35 +484,70 @@ review:
 alignment:
   namespace: "StrongDiracChallenge"
   statements:
-    - source: "At most floor(n/2) lines through each point for every n >= 8"
+    - source: "At most floor(n/2) lines through each point for every n >= 8 (v2 statement)"
       lean: "StrongDiracChallenge.dirac_counterexample_all_ge_8"
       module: "Challenge"
       status: proved
       note: "Self-contained across all 12 residue classes modulo 12 (reconstructing Felsner's family and adding an 8-deletion for n = 12k + 11)."
-    - source: "At most (n - 1)/2 lines through each point for every odd n >= 9"
+    - source: "At most (n - 1)/2 lines through each point for every odd n >= 9 (v2 statement)"
       lean: "StrongDiracChallenge.dirac_counterexample_all_odd_ge_9"
       module: "Challenge"
       status: proved
       note: "At most (n - 1) / 2 connecting lines through every point."
-    - source: "Infinite deficit-5/2 family n = 60s + 53 (s >= 0)"
+    - source: "Infinite deficit-5/2 family n = 60s + 53 (s >= 0, v2 statement)"
       lean: "StrongDiracChallenge.familyA_deficit_five_halves"
       module: "Challenge"
       status: proved
       note: "Upper bound and exact attainment 30s + 24."
-    - source: "Infinite deficit-5/2 family n = 60s + 69 (s >= 0)"
+    - source: "Infinite deficit-5/2 family n = 60s + 69 (s >= 0, v2 statement)"
       lean: "StrongDiracChallenge.familyB_deficit_five_halves"
       module: "Challenge"
       status: proved
       note: "Upper bound and exact attainment 30s + 32."
-    - source: "Infinite deficit-5/2 family n = 60s + 61 (s >= 1)"
+    - source: "Infinite deficit-5/2 family n = 60s + 61 (s >= 1, v2 statement)"
       lean: "StrongDiracChallenge.familyC_deficit_five_halves"
       module: "Challenge"
       status: proved
       note: "Upper bound and exact attainment 30s + 28."
-    - source: "Infinite refutation of Grunbaum's 2010 conjecture"
+    - source: "Infinite refutation of Grunbaum's 2010 conjecture across four classes mod 60 (v2 statement)"
       lean: "StrongDiracChallenge.refutes_grunbaum_2010"
       module: "Challenge"
       status: proved
       note: "Beats G(n) = 2 * floor(n/4) by at least 2 across four classes mod 60."
+    - source: "Theorem 1 (All-Size Half Bound and Rational Punctured Grid): every n >= 8 admits t(P) <= floor(n/2), and every j >= 2 (n = 12j + 11) admits rational P with exact maximum 6j + 5"
+      lean: "StrongDiracChallenge.thm_half"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Theorem 1 (thm:half), formalized verbatim via StrongDirac.ExactEqualities.thm_half."
+    - source: "Theorem 2 (Twelve Modulo-60 Families Refuting Grunbaum's Conjecture): rational exact maxima G(n) - 2 in 6 classes mod 60 (n >= 68) and G(n) - 1 in 6 classes mod 60 (n >= 124)"
+      lean: "StrongDiracChallenge.thm_knights"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Theorem 2 (thm:knights), formalized verbatim via StrongDirac.ExactEqualities.thm_knights."
+    - source: "Proposition 3 (Sharp-Start Deficit-5/2 Family A): for all s >= 0, rational n = 60s + 53 configuration with exact maximum 30s + 24"
+      lean: "StrongDiracChallenge.familyA_odd_rational_exact"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Proposition 3 (prop:familyA), formalized verbatim via StrongDirac.ExactEqualities.familyA_odd_rational_exact."
+    - source: "Lemma 4 (Rational Projective-to-Euclidean Embedding): every finite Proper integer projective set embeds into Q^2 subset R^2 preserving cardinality, non-collinearity, and exact spanned line counts"
+      lean: "StrongDiracChallenge.exists_rational_euclidean_embedding"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Lemma 4 (lem:rational-lift), formalized verbatim via StrongDirac.ExactEqualities.exists_rational_euclidean_embedding."
+    - source: "Lemma 5 (Punctured Triangular Grid S_K): for every j >= 2 (n = 12j + 11), rational non-collinear configuration with exact maximum 6j + 5"
+      lean: "StrongDiracChallenge.r15_2_1_rational_tight"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Lemma 5 (lem:punctures), formalized verbatim via StrongDirac.ExactEqualities.r15_2_1_rational_tight."
+    - source: "Lemma 6 (Soundness of Interval-Hull Certificates): passing certifyTarget bounds projLineCount X (1, q0, c) <= 1 + N1 * t + N0 for all t and valid offsets c"
+      lean: "StrongDiracChallenge.projLineCount_le_of_certifyTarget"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Lemma 6 (lem:hull), formalized verbatim via StrongDirac.HullCert.projLineCount_le_of_certifyTarget."
+    - source: "Lemma 7 (Collinear Deletion Preservation): erasing q collinear with p and surviving r in Proper X preserves projLineCount X p"
+      lean: "StrongDiracChallenge.projLineCount_erase_eq_of_collinear"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Lemma 7 (lem:collinear-erase), formalized verbatim via StrongDirac.ExactEqualities.projLineCount_erase_eq_of_collinear."
 
 acknowledgements: "Built on Lean 4 and Mathlib."

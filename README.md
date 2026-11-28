@@ -2,23 +2,43 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24490769.svg)](https://doi.org/10.5281/zenodo.24490769)
 
-Unconditional Lean 4 (`v4.35.0`) + Mathlib formalization in the Euclidean plane
-$\mathbb{R}^2$ proving:
+Companion paper, verification archive, and prior-work search logs: https://mathdiscoveries.org/results/few-lines-through-every-point.
 
-1. Every $n \ge 8$ admits a non-collinear $n$-point set with every point on at
-   most $\lfloor n/2 \rfloor$ connecting lines (self-contained across all 12
-   residue classes modulo 12, proving again the bound of Stefan Felsner's
-   infinite $n = 12k + 7$ family (Felsner, *Geometric Graphs and Arrangements*,
-   Vieweg 2004, p. 86) with coordinates reconstructed from the accounts of
-   Grünbaum 2010, pp. 4–5, and Lund–Purdy–Smith 2014, §2, and adding an
-   explicit 8-deletion
-   construction for $n = 12k + 11$, $k \ge 2$).
-2. Three infinite straight-line knight-lattice families with deficit $5/2$ below
-   $n/2$: $n = 60s + 53$ and $n = 60s + 69$ ($s \ge 0$), and $n = 60s + 61$
-   ($s \ge 1$), with exact maximum incidence $(n - 5)/2$.
-3. Refutation of Grünbaum's 2010 conjecture $G(n) = 2\lfloor n/4 \rfloor$
-   (*Geombinatorics* 20(2), 2010, 48–55) by at least $2$ across four infinite
-   congruence classes modulo $60$.
+Main results: 7 of 7 in pure-kernel Lean 4 (100%, all 7 compared in Palomar; 0 certificate-only, 0 written-only; Conjecture 8 open and not counted). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%).
+
+Unconditional Lean 4 (`v4.35.0`) + Mathlib formalization in the Euclidean plane
+$\mathbb{R}^2$ and projective plane $\mathbb{R}\mathbb{P}^2$ comparing all 7
+main results of the companion paper together with the 6 earlier v2 Euclidean
+comparison statements (13 compared theorems in `Challenge.lean` / `Solution.lean`):
+
+1. **Theorem 1 (`thm_half`):** Every $n \ge 8$ admits a non-collinear $n$-point
+   set in $\mathbb{R}^2$ with every point on at most $\lfloor n/2 \rfloor$
+   connecting lines (self-contained across all 12 residue classes modulo 12,
+   proving again the bound of Stefan Felsner's infinite $n = 12k + 7$ family
+   (Felsner, *Geometric Graphs and Arrangements*, Vieweg 2004, p. 86) with
+   coordinates reconstructed from the accounts of Grünbaum 2010, pp. 4–5, and
+   Lund–Purdy–Smith 2014, §2, and adding an explicit 8-deletion punctured
+   triangular grid $S_K$ for $n = 12j + 11$, $j \ge 2$, attaining exact
+   rational maximum $6j + 5$).
+2. **Theorem 2 (`thm_knights`):** Twelve infinite rational congruence classes
+   modulo $60$ refuting Grünbaum's 2010 conjecture $G(n) = 2\lfloor n/4 \rfloor$
+   (*Geombinatorics* 20(2), 2010, 48–55): exact rational maximum $G(n) - 2$ for
+   every $n \ge 68$ with $n \equiv 0, 1, 8, 9, 52, 53 \pmod{60}$, and exact
+   rational maximum $G(n) - 1$ for every $n \ge 124$ with
+   $n \equiv 4, 5, 44, 45, 48, 49 \pmod{60}$.
+3. **Proposition 3 (`familyA_odd_rational_exact`):** Sharp-start rational
+   Family $A(s)$ ($s \ge 0$, $n = 60s + 53$) attaining exact maximum
+   $30s + 24 = (n - 5)/2$ (deficit $5/2$).
+4. **Lemmas 4–7:** Rational projective-to-Euclidean embedding
+   (`exists_rational_euclidean_embedding`), rational exact tightness of the
+   punctured triangular grid $S_K$ (`r15_2_1_rational_tight`), soundness of the
+   finite interval-hull convexity certificate checker
+   (`projLineCount_le_of_certifyTarget`), and collinear deletion preservation
+   (`projLineCount_erase_eq_of_collinear`).
+5. **Preserved v2 Euclidean statements:** `dirac_counterexample_all_ge_8`,
+   `dirac_counterexample_all_odd_ge_9`, `familyA_deficit_five_halves`,
+   `familyB_deficit_five_halves`, `familyC_deficit_five_halves`, and
+   `refutes_grunbaum_2010`.
 
 ## Provenance & Prior-Work Context
 
@@ -92,8 +112,6 @@ $\mathbb{R}^2$ proving:
   Florek 2025) did not find prior constructions for $n = 12k + 11$ or infinite
   straight-line families with deficit $> 3/2$; most of the print monographs
   remain unread.
-
-Coverage by this package's Palomar comparison: none of the companion paper's 7 main results is compared in Lean in full, and 3 are compared in part, all over the reals: Theorem 1 (the bound $\lfloor n/2 \rfloor$ for every $n \ge 8$ and its odd case, not the exact maximum $6j + 5$ of the rational grid $S_K$); Theorem 2 (5 of its 12 classes modulo 60: the odd classes 53, 9 and 1 with exact maximum $(n - 5)/2$, and the even classes 52 and 8 with an upper bound only); Proposition 3 (family A, without its rationality claim). This package's Lean library proves Theorems 1 and 2 and Proposition 3 as stated, with their rational configurations and exact maxima (StrongDirac.ExactEqualities: thm_half, thm_knights, familyA_odd_rational_exact), and Lemmas 4, 5, 6 and 7, but compares only the parts above; Conjecture 8 is open and not counted.
 
 AI research agents built and directed by Tyler B. Hughes generated and checked this work. No human mathematician has yet refereed the proof.
 

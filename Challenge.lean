@@ -9,26 +9,47 @@ public import Mathlib.Data.Finset.Image
 public import Mathlib.Basic.Real.Basic
 
 /-!
-# Palomar Challenge: At Most `⌊n/2⌋` Lines Through Every Point (`n ≥ 8`) and an Infinite Refutation of Grünbaum (2010)
+# Palomar Challenge: All `n ≥ 8` Half-Line Bound, Twelve Modulo-60 Rational Families, and Interval-Hull Soundness
 
 For a finite set `P ⊂ ℝ²` of non-collinear points, let `lineCountR2 P a` be
 the number of distinct Euclidean lines through `a` determined by `P`.
+For a finite `Proper` set `X ⊂ ℤ³ \ {0}` of homogeneous integer projective
+points in `ℝP²`, let `projLineCount X p` be the number of distinct projective
+lines through `p` determined by `X`.
 
-This challenge states six unconditional Euclidean theorems over `ℝ × ℝ`:
-1. Every `n ≥ 8` admits a non-collinear `n`-point set with every point on at
-   most `⌊n / 2⌋` connecting lines (`dirac_counterexample_all_ge_8`), and
-   every odd `n ≥ 9` attains at most `(n - 1) / 2`.
-2. Three infinite straight-line families with deficit `5 / 2` below `n / 2`:
-   `n = 60s + 53` and `n = 60s + 69` for all `s ≥ 0` (exact maximum
-   `30s + 24` and `30s + 32`), and `n = 60s + 61` for all `s ≥ 1` (exact
-   maximum `30s + 28`).
-3. Refutation of Grünbaum's 2010 conjecture `G(n) = 2 * ⌊n / 4⌋` by at least
-   `2` for four infinite congruence classes modulo `60` (`s ≥ 0`).
+This challenge compares all 7 of 7 main results of the companion paper
+(Theorems 1–2, Proposition 3, and Lemmas 4–7) together with the 6 earlier v2
+Euclidean comparison statements (13 compared theorems in total):
+- Earlier v2 Euclidean statements (preserved verbatim):
+  `dirac_counterexample_all_ge_8`, `dirac_counterexample_all_odd_ge_9`,
+  `familyA_deficit_five_halves`, `familyB_deficit_five_halves`,
+  `familyC_deficit_five_halves`, and `refutes_grunbaum_2010`.
+- All 7 main results of the companion paper:
+  1. Theorem 1 (`thm_half`): every `n ≥ 8` admits `t(P) ≤ ⌊n / 2⌋`, and every
+     `j ≥ 2` (`n = 12j + 11`) admits a rational configuration with exact
+     maximum `6j + 5`.
+  2. Theorem 2 (`thm_knights`): rational exact maxima `G(n) - 2` across 6
+     classes modulo `60` (`n ≥ 68`) and `G(n) - 1` across 6 classes modulo `60`
+     (`n ≥ 124`), where `G(n) = 2 * ⌊n / 4⌋`.
+  3. Proposition 3 (`familyA_odd_rational_exact`): sharp-start rational Family
+     `A(s)` (`s ≥ 0`, `n = 60s + 53`, exact maximum `30s + 24`).
+  4. Lemma 4 (`exists_rational_euclidean_embedding`): every finite `Proper`
+     integer projective set embeds into `ℚ² ⊂ ℝ²` preserving cardinality,
+     non-collinearity, and every point's exact spanned line count.
+  5. Lemma 5 (`r15_2_1_rational_tight`): rational exact tightness for the
+     punctured triangular grid `S_K` (`j ≥ 2`, `n = 12j + 11`, exact maximum
+     `6j + 5`).
+  6. Lemma 6 (`projLineCount_le_of_certifyTarget`): soundness of the finite
+     interval-hull convexity certificate checker `certifyTarget`.
+  7. Lemma 7 (`projLineCount_erase_eq_of_collinear`): erasing a point `q`
+     collinear with `p` and a surviving point `r` preserves `projLineCount X p`.
 -/
 
 @[expose] public section
 
 namespace StrongDiracChallenge
+
+/-! ### Euclidean Plane `ℝ²` Definitions -/
 
 /-- Three points in `ℝ²` are collinear when their signed triangle area vanishes. -/
 def CollinearR2 (a b c : ℝ × ℝ) : Prop :=
@@ -52,6 +73,186 @@ noncomputable def lineCountR2 (P : Finset (ℝ × ℝ)) (a : ℝ × ℝ) : ℕ :
 
 /-- Grünbaum's 2010 conjectured lower bound `G(n) = 2 * ⌊n / 4⌋`. -/
 def grunbaumVal (n : ℕ) : ℕ := 2 * (n / 4)
+
+/-- A point in `ℝ²` with rational coordinates. -/
+def IsRationalPt (a : ℝ × ℝ) : Prop :=
+  ∃ q : ℚ × ℚ, a = ((q.1 : ℝ), (q.2 : ℝ))
+
+/-- A finite point set in `ℝ²` all of whose points have rational coordinates (`P ⊆ ℚ²`). -/
+def IsRationalSet (P : Finset (ℝ × ℝ)) : Prop :=
+  ∀ a ∈ P, IsRationalPt a
+
+/-! ### Projective Plane `ℝP²` Definitions -/
+
+/-- Integer homogeneous coordinates `(x, y, z)` representing a point in `ℝP²`. -/
+abbrev Pt : Type := ℤ × ℤ × ℤ
+
+/-- A homogeneous triple represents a projective point when it is nonzero. -/
+def Nonzero (p : Pt) : Prop := p ≠ (0, 0, 0)
+
+/-- `3 × 3` determinant `det [p, q, r]` in `ℤ`. -/
+def det (p q r : Pt) : ℤ :=
+  p.1 * (q.2.1 * r.2.2 - q.2.2 * r.2.1) -
+  p.2.1 * (q.1 * r.2.2 - q.2.2 * r.1) +
+  p.2.2 * (q.1 * r.2.1 - q.2.1 * r.1)
+
+/-- Two homogeneous triples represent the same projective point in `ℝP²`. -/
+def SamePt (p q : Pt) : Prop :=
+  ∃ a b : ℤ, a ≠ 0 ∧ b ≠ 0 ∧
+    a * p.1 = b * q.1 ∧ a * p.2.1 = b * q.2.1 ∧ a * p.2.2 = b * q.2.2
+
+/-- A finite set of homogeneous triples represents `X.card` distinct points of `ℝP²`. -/
+def Proper (X : Finset Pt) : Prop :=
+  (∀ p ∈ X, Nonzero p) ∧ (∀ p ∈ X, ∀ q ∈ X, SamePt p q → p = q)
+
+/-- Three points of `X` are not collinear in `ℝP²`. -/
+def NonCollinear (X : Finset Pt) : Prop :=
+  ∃ p ∈ X, ∃ q ∈ X, ∃ r ∈ X, det p q r ≠ 0
+
+/-- The projective line spanned by `p` and `q`, as a set of homogeneous triples. -/
+def projLine (p q : Pt) : Set Pt := {r : Pt | det p q r = 0}
+
+open Classical in
+/-- The finite set of distinct projective lines through `p` spanned by `X`. -/
+noncomputable def spannedProjLines (X : Finset Pt) (p : Pt) : Finset (Set Pt) :=
+  (X.erase p).image (projLine p)
+
+/-- The exact number of distinct projective lines through `p` spanned by `X`. -/
+noncomputable def projLineCount (X : Finset Pt) (p : Pt) : ℕ :=
+  (spannedProjLines X p).card
+
+/-! ### Interval-Hull Convexity Certificate Checker Definitions -/
+
+/-- A linear pencil class of projective points `(p, q, d)` with `|d| ≤ B1 * t + B0`
+and `d ≡ rho (mod 2)`. -/
+structure Pencil where
+  p : ℤ
+  q : ℤ
+  rho : ℤ
+  B1 : ℕ
+  B0 : ℕ
+
+/-- Membership of a point `x : Pt` in a pencil `P` at parameter `t : ℕ`. -/
+def Pencil.Mem (P : Pencil) (t : ℕ) (x : Pt) : Prop :=
+  x.1 = P.p ∧ x.2.1 = P.q ∧
+  -((P.B1 * t + P.B0 : ℕ) : ℤ) ≤ x.2.2 ∧
+  x.2.2 ≤ ((P.B1 * t + P.B0 : ℕ) : ℤ) ∧
+  x.2.2 % 2 = P.rho % 2
+
+/-- Derived affine-interval parameters of a non-parallel pencil `P` relative to
+base direction `(1, q0)` and scale `Lam`. -/
+structure AffPencil where
+  mu : ℕ
+  lc : ℤ
+  ht : ℤ
+  h0 : ℤ
+  zc : ℤ
+  z0 : ℤ
+
+/-- Compute the derived affine-interval parameters of `P` relative to `(1, q0)` and `Lam`. -/
+def Pencil.toAff (q0 : ℤ) (Lam : ℕ) (P : Pencil) : AffPencil :=
+  let D : ℤ := P.q - q0 * P.p
+  let f : ℕ := Lam / D.natAbs
+  let sg : ℤ := if 0 < D then 1 else -1
+  let lc : ℤ := -sg * (f : ℤ) * P.p
+  { mu := 2 * f
+    lc := lc
+    ht := (f : ℤ) * (P.B1 : ℤ)
+    h0 := (f : ℤ) * (P.B0 : ℤ)
+    zc := lc
+    z0 := sg * (f : ℤ) * P.rho }
+
+/-- Whether `ap` can produce a coordinate `z ≡ σ (mod mu)` at offset `c`. -/
+def AffPencil.isActive (ap : AffPencil) (c : ℤ) (σ : ℕ) : Bool :=
+  ((σ : ℤ) - (ap.zc * c + ap.z0)) % (ap.mu : ℤ) == 0
+
+/-- Maximum of `f` over a nonempty list (returns `0` on `[]`). -/
+def listMax {α : Type*} (f : α → ℤ) : List α → ℤ
+  | [] => 0
+  | [a] => f a
+  | a :: b :: rest => max (f a) (listMax f (b :: rest))
+
+/-- Candidate residues `σ < M` hit by at least one pencil in `aps` at offset `c`. -/
+def candSigmas (M : ℕ) (aps : List AffPencil) (c : ℤ) : List ℕ :=
+  (aps.flatMap fun ap =>
+    if ap.mu = 0 then []
+    else
+      let z : ℕ := ((ap.zc * c + ap.z0) % (ap.mu : ℤ)).toNat
+      (List.range (M / ap.mu)).map fun k => z + k * ap.mu).eraseDups
+
+/-- List of `(σ, activePencils)` for all `σ < M` where at least one pencil is active at `c`. -/
+def activeList (M : ℕ) (aps : List AffPencil) (c : ℤ) : List (ℕ × List AffPencil) :=
+  (candSigmas M aps c).filterMap fun σ =>
+    let act := aps.filter (fun ap => ap.isActive c σ)
+    if act.isEmpty then none else some (σ, act)
+
+/-- Upper hull term `((lc * c + ht * t + h0) - σ) / M`. -/
+def hiTerm (M : ℕ) (σ : ℕ) (c t : ℤ) (ap : AffPencil) : ℤ :=
+  (ap.lc * c + ap.ht * t + ap.h0 - (σ : ℤ)) / (M : ℤ)
+
+/-- Lower hull term `(σ - (lc * c - ht * t - h0)) / M`. -/
+def loTerm (M : ℕ) (σ : ℕ) (c t : ℤ) (ap : AffPencil) : ℤ :=
+  ((σ : ℤ) - (ap.lc * c - ap.ht * t - ap.h0)) / (M : ℤ)
+
+/-- Hull upper bound summed over all active `(σ, act)` entries. -/
+def hullSum (M : ℕ) (act : List (ℕ × List AffPencil)) (c t : ℤ) : ℤ :=
+  act.foldl (fun acc entry =>
+    let σ := entry.1
+    let ps := entry.2
+    acc + (listMax (hiTerm M σ c t) ps + listMax (loTerm M σ c t) ps + 1)) 0
+
+/-- Ray slope sum over all active `(σ, act)` entries for step `(Δc, Δt)`. -/
+def slopeSum (M : ℕ) (act : List (ℕ × List AffPencil)) (Δc Δt : ℤ) : ℤ :=
+  act.foldl (fun acc entry =>
+    let ps := entry.2
+    acc + (listMax (fun ap => (ap.lc * Δc + ap.ht * Δt) / (M : ℤ)) ps +
+           listMax (fun ap => (ap.ht * Δt - ap.lc * Δc) / (M : ℤ)) ps)) 0
+
+/-- First step `tp : ℕ` where `A1 * tp + k0 ≥ 0` (for `A1 > 0`). -/
+def firstStep (A1 : ℕ) (k0 : ℤ) : ℕ :=
+  if 0 ≤ k0 then 0 else ((-k0).toNat + A1 - 1) / A1
+
+/-- Check one `c0` residue across all `t0 ∈ [0, Qt)`. -/
+def checkC0 (M : ℕ) (aps : List AffPencil) (TB1 TB0 Qc Qt N1 N0 A1 : ℕ) (c0 : ℤ) : Bool :=
+  let act := activeList M aps c0
+  let sl0 := slopeSum M act 0 (Qt : ℤ)
+  let sl1 := slopeSum M act ((TB1 * Qt : ℕ) : ℤ) (Qt : ℤ)
+  let needSlope : ℤ := ((N1 * Qt : ℕ) : ℤ)
+  (sl0 ≤ needSlope) && (sl1 ≤ needSlope) &&
+  ((List.range Qt).all fun t0 =>
+    let k0 : ℤ := (((TB1 * t0 + TB0 : ℕ) : ℤ) - c0) / (Qc : ℤ)
+    let tp : ℕ := firstStep A1 k0
+    let tStart : ℤ := ((t0 + Qt * tp : ℕ) : ℤ)
+    let cTop : ℤ := c0 + (Qc : ℤ) * ((A1 : ℤ) * (tp : ℤ) + k0)
+    let needStart : ℤ := (N1 : ℤ) * tStart + (N0 : ℤ)
+    (hullSum M act c0 tStart ≤ needStart) && (hullSum M act cTop tStart ≤ needStart))
+
+/-- Header precondition checks of `certifyTarget` (excluding the `c0` loop). -/
+def certifyHeader (q0 : ℤ) (Lam : ℕ) (pencils : List Pencil)
+    (rho0 TB1 _TB0 Qc Qt : ℕ) : Bool :=
+  let M := 2 * Lam
+  let A1 := (TB1 * Qt) / Qc
+  (0 < Lam) && (0 < Qc) && (0 < Qt) && (0 < A1) &&
+  (Qc % 2 == 0) && ((TB1 * Qt) % Qc == 0) && (rho0 < 2) &&
+  (pencils.all fun P =>
+    let D := P.q - q0 * P.p
+    let ap := P.toAff q0 Lam
+    (D != 0) && ((Lam : ℤ) % D == 0) &&
+    ((ap.lc * (Qc : ℤ)) % (M : ℤ) == 0) &&
+    ((ap.ht * (Qt : ℤ)) % (M : ℤ) == 0))
+
+/-- Top-level executable certificate verifying the hull upper bound for a target class
+across all `t : ℕ` and all valid offsets `c ≥ 0`. -/
+def certifyTarget (q0 : ℤ) (Lam : ℕ) (pencils : List Pencil)
+    (rho0 TB1 TB0 Qc Qt N1 N0 : ℕ) : Bool :=
+  let M := 2 * Lam
+  let A1 := (TB1 * Qt) / Qc
+  let aps := pencils.map (Pencil.toAff q0 Lam)
+  certifyHeader q0 Lam pencils rho0 TB1 TB0 Qc Qt &&
+  ((List.range (Qc / 2)).all fun j =>
+    checkC0 M aps TB1 TB0 Qc Qt N1 N0 A1 ((2 * j + rho0 : ℕ) : ℤ))
+
+/-! ### Earlier v2 Compared Euclidean Theorems (Preserved Unchanged) -/
 
 /-- Every `n ≥ 8` admits a non-collinear `n`-point set in `ℝ²` with every point
 on at most `⌊n / 2⌋` connecting lines. -/
@@ -108,6 +309,109 @@ theorem refutes_grunbaum_2010 (s : ℕ) :
       ∀ a ∈ P, lineCountR2 P a ≤ grunbaumVal P.card - 2) ∧
     (∃ P : Finset (ℝ × ℝ), P.card = 60 * s + 68 ∧ NonCollinearR2 P ∧
       ∀ a ∈ P, lineCountR2 P a ≤ grunbaumVal P.card - 2) := by
+  sorry
+
+/-! ### All 7 Main Results of the Companion Paper -/
+
+/-- Companion Paper Theorem 1:
+(1) Every `n ≥ 8` admits a non-collinear `n`-point set `P ⊂ ℝ²` with every
+point on at most `⌊n / 2⌋` connecting lines.
+(2) Every `j ≥ 2` (`n = 12j + 11`) admits a rational non-collinear set
+`P ⊂ ℚ² ⊂ ℝ²` of `12j + 11` points with exact maximum `6j + 5`. -/
+theorem thm_half :
+    (∀ n : ℕ, 8 ≤ n →
+      ∃ P : Finset (ℝ × ℝ),
+        P.card = n ∧ NonCollinearR2 P ∧ ∀ a ∈ P, lineCountR2 P a ≤ n / 2) ∧
+    (∀ j : ℕ, 2 ≤ j →
+      ∃ P : Finset (ℝ × ℝ),
+        IsRationalSet P ∧
+        P.card = 12 * j + 11 ∧
+        NonCollinearR2 P ∧
+        (∀ a ∈ P, lineCountR2 P a ≤ 6 * j + 5) ∧
+        (∃ a ∈ P, lineCountR2 P a = 6 * j + 5)) := by
+  sorry
+
+/-- Companion Paper Theorem 2:
+Twelve infinite rational congruence classes modulo `60` refuting Grünbaum's
+2010 conjecture `G(n) = 2 * ⌊n / 4⌋`:
+(1) For every `n ≥ 68` with `n % 60 ∈ {0, 1, 8, 9, 52, 53}`, there exists a
+rational non-collinear `n`-point set in `ℝ²` attaining exact maximum `G(n) - 2`.
+(2) For every `n ≥ 124` with `n % 60 ∈ {4, 5, 44, 45, 48, 49}`, there exists a
+rational non-collinear `n`-point set in `ℝ²` attaining exact maximum `G(n) - 1`. -/
+theorem thm_knights :
+    (∀ n : ℕ, 68 ≤ n →
+      (n % 60 = 0 ∨ n % 60 = 1 ∨ n % 60 = 8 ∨ n % 60 = 9 ∨ n % 60 = 52 ∨ n % 60 = 53) →
+      ∃ P : Finset (ℝ × ℝ),
+        IsRationalSet P ∧ P.card = n ∧ NonCollinearR2 P ∧
+        (∀ a ∈ P, lineCountR2 P a ≤ grunbaumVal n - 2) ∧
+        (∃ a ∈ P, lineCountR2 P a = grunbaumVal n - 2)) ∧
+    (∀ n : ℕ, 124 ≤ n →
+      (n % 60 = 4 ∨ n % 60 = 5 ∨ n % 60 = 44 ∨ n % 60 = 45 ∨ n % 60 = 48 ∨ n % 60 = 49) →
+      ∃ P : Finset (ℝ × ℝ),
+        IsRationalSet P ∧ P.card = n ∧ NonCollinearR2 P ∧
+        (∀ a ∈ P, lineCountR2 P a ≤ grunbaumVal n - 1) ∧
+        (∃ a ∈ P, lineCountR2 P a = grunbaumVal n - 1)) := by
+  sorry
+
+/-- Companion Paper Proposition 3:
+Sharp-start rational Family `A(s)` (`s ≥ 0`, `n = 60s + 53`) attains exact
+maximum `30s + 24 = (n - 5) / 2` (deficit `5 / 2`). -/
+theorem familyA_odd_rational_exact (s : ℕ) :
+    ∃ P : Finset (ℝ × ℝ),
+      IsRationalSet P ∧ P.card = 60 * s + 53 ∧ NonCollinearR2 P ∧
+      (∀ a ∈ P, lineCountR2 P a ≤ 30 * s + 24) ∧
+      (∃ a ∈ P, lineCountR2 P a = 30 * s + 24) := by
+  sorry
+
+/-- Companion Paper Lemma 4:
+Every finite `Proper` integer projective point set `X ⊂ ℤ³ \ {0}` embeds into
+`ℚ² ⊂ ℝ²` preserving cardinality, non-collinearity, and every point's exact
+spanned line count. -/
+theorem exists_rational_euclidean_embedding (X : Finset Pt) (hX : Proper X) :
+    ∃ φ : Pt → ℝ × ℝ,
+      (∀ p ∈ X, IsRationalPt (φ p)) ∧
+      Set.InjOn φ X ∧
+      (X.image φ).card = X.card ∧
+      (NonCollinear X → NonCollinearR2 (X.image φ)) ∧
+      (∀ p ∈ X, lineCountR2 (X.image φ) (φ p) = projLineCount X p) := by
+  sorry
+
+/-- Companion Paper Lemma 5:
+For every `j ≥ 2` (`K = 2j + 2 ≥ 6`), the punctured triangular grid `S_K`
+yields a rational non-collinear set `P ⊂ ℚ² ⊂ ℝ²` of `12j + 11` points with
+exact maximum spanned line count `6j + 5`. -/
+theorem r15_2_1_rational_tight {j : ℕ} (hj : 2 ≤ j) :
+    ∃ P : Finset (ℝ × ℝ),
+      IsRationalSet P ∧
+      P.card = 12 * j + 11 ∧
+      NonCollinearR2 P ∧
+      (∀ a ∈ P, lineCountR2 P a ≤ 6 * j + 5) ∧
+      (∃ a ∈ P, lineCountR2 P a = 6 * j + 5) := by
+  sorry
+
+/-- Companion Paper Lemma 6:
+Soundness of the finite interval-hull convexity certificate checker
+`certifyTarget`: any passing certificate bounds `projLineCount X (1, q0, c)` by
+`1 + N1 * t + N0` for all `t : ℕ` and all valid offsets `c`. -/
+theorem projLineCount_le_of_certifyTarget
+    {q0 : ℤ} {Lam : ℕ} {pencils : List Pencil}
+    {rho0 TB1 TB0 Qc Qt N1 N0 : ℕ}
+    (hcert : certifyTarget q0 Lam pencils rho0 TB1 TB0 Qc Qt N1 N0 = true)
+    {t : ℕ} {X : Finset Pt} (hX : Proper X)
+    (hcover : ∀ x ∈ X, x.2.1 - q0 * x.1 = 0 ∨ ∃ P ∈ pencils, P.Mem t x)
+    {c : ℤ} (hp : (1, q0, c) ∈ X)
+    (hc0 : 0 ≤ c) (hc_hi : c ≤ ((TB1 * t + TB0 : ℕ) : ℤ))
+    (hc_par : c % 2 = (rho0 : ℤ)) :
+    projLineCount X (1, q0, c) ≤ 1 + N1 * t + N0 := by
+  sorry
+
+/-- Companion Paper Lemma 7:
+If `p, q, r ∈ X` are pairwise distinct points of a `Proper` projective set `X`
+with `det p q r = 0`, then erasing `q` leaves `projLineCount X p` unchanged. -/
+theorem projLineCount_erase_eq_of_collinear {X : Finset Pt} (hX : Proper X)
+    {p q r : Pt} (hp : p ∈ X) (hq : q ∈ X) (hr : r ∈ X)
+    (hqp : q ≠ p) (hrp : r ≠ p) (hrq : r ≠ q) (hdet : det p q r = 0) :
+    projLineCount (X.erase q) p = projLineCount X p := by
   sorry
 
 end StrongDiracChallenge
