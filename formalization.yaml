@@ -6,19 +6,19 @@ project:
   description: >-
     Lean 4 + Mathlib formalization of all 7 main results in R^2 and RP^2:
     every n >= 8 admits a non-collinear n-point set with at most floor(n/2)
-    connecting lines per point, with rational punctured grids S_K attaining
-    exact maximum 6j + 5 for n = 12j + 11 (j >= 2); twelve rational classes
-    mod 60 refute Grunbaum's 2010 conjecture G(n) = 2*floor(n/4) with exact
-    maxima G(n) - 2 (n >= 68) and G(n) - 1 (n >= 124), including Family A(s)
-    (s >= 0, n = 60s + 53, exact 30s + 24); plus rational
-    projective-to-Euclidean embedding, interval-hull certificate soundness, and
-    collinear deletion preservation.
+    connecting lines per point, with the explicit punctured triangular grids
+    S_K and their rational Euclidean images attaining exact maximum 6j + 5 for
+    n = 12j + 11 (j >= 2); twelve rational classes mod 60 refute Grunbaum's
+    2010 conjecture G(n) = 2*floor(n/4) with exact maxima G(n) - 2 (n >= 68)
+    and G(n) - 1 (n >= 124), including Family A(s) (s >= 0, n = 60s + 53,
+    exact 30s + 24); plus rational projective-to-Euclidean embedding,
+    interval-hull certificate soundness on pencil-covered sets, and collinear
+    deletion preservation.
     Main results: 7 of 7 in pure-kernel Lean 4 (100%, all 7 compared in
-    Palomar; 0 certificate-only, 0 written-only; Conjecture 8 open and not
-    counted). Abstract claims: 6 of 6 in pure-kernel Lean 4 (100%).
+    Palomar; Conjecture 8 open). Abstract claims: 6 of 6 (100%).
     AI research agents built and directed by Tyler B. Hughes generated and
     checked this work; no human mathematician has yet refereed the proof.
-    Companion paper, verification archive, and prior-work search logs:
+    Companion paper and verification archive:
     https://mathdiscoveries.org/results/few-lines-through-every-point.
   authors:
     - "Tyler B. Hughes"
@@ -434,14 +434,16 @@ status:
     standard axioms only (zero sorry, zero native_decide). Main results: 7 of 7
     in pure-kernel Lean 4 (100%, all 7 compared in Palomar; 0 certificate-only,
     0 written-only; Conjecture 8 open and not counted). Abstract claims: 6 of 6
-    in pure-kernel Lean 4 (100%). Compares all 7 main results of the companion
-    paper (thm_half, thm_knights, familyA_odd_rational_exact,
-    exists_rational_euclidean_embedding, r15_2_1_rational_tight,
-    projLineCount_le_of_certifyTarget, projLineCount_erase_eq_of_collinear)
-    alongside all 6 earlier v2 Euclidean comparison theorems
-    (dirac_counterexample_all_ge_8, dirac_counterexample_all_odd_ge_9,
-    familyA_deficit_five_halves, familyB_deficit_five_halves,
-    familyC_deficit_five_halves, refutes_grunbaum_2010).
+    in pure-kernel Lean 4 (100%). Compares 14 theorems: 8 covering all 7 main
+    results of the companion paper (thm_half, thm_knights,
+    familyA_odd_rational_exact, exists_rational_euclidean_embedding,
+    r15_2_1_S_K_tight, r15_2_1_rational_tight,
+    projLineCount_le_of_certifyTarget with its global coverage hypothesis
+    hcover, projLineCount_erase_eq_of_collinear) alongside all 6 earlier v2
+    Euclidean comparison theorems (dirac_counterexample_all_ge_8,
+    dirac_counterexample_all_odd_ge_9, familyA_deficit_five_halves,
+    familyB_deficit_five_halves, familyC_deficit_five_halves,
+    refutes_grunbaum_2010).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -455,7 +457,7 @@ automation:
         Autonomous builder, adversarial falsifier, and reviewer agents
         discovered the constructions and formalized them in Lean 4 + Mathlib.
         The library contains 231 audited declarations; the Palomar comparison
-        verifies 13 theorems covering all 7 of 7 main results of the companion
+        verifies 14 theorems covering all 7 of 7 main results of the companion
         paper plus all 6 earlier v2 comparison statements.
       cost:
         wall_time: "not tracked"
@@ -470,7 +472,7 @@ automation:
     mathematician has yet refereed the proof.
 
 fidelity:
-  divergences: "None: all 7 of 7 main results of the companion paper (Theorems 1 and 2, Proposition 3, and Lemmas 4-7) are compared in Challenge.lean at exact statement fidelity, alongside the 6 preserved v2 Euclidean comparison statements."
+  divergences: "None: all 7 of 7 main results of the companion paper (Theorems 1 and 2, Proposition 3, and Lemmas 4-7) are compared in Challenge.lean at exact statement fidelity (including r15_2_1_S_K_tight tying Lemma 5 directly to the explicit punctured grid S_K and projLineCount_le_of_certifyTarget stating the explicit global coverage hypothesis hcover), alongside the 6 preserved v2 Euclidean comparison statements."
 
 review:
   status: agent-reviewed
@@ -534,16 +536,21 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Companion paper Lemma 4 (lem:rational-lift), formalized verbatim via StrongDirac.ExactEqualities.exists_rational_euclidean_embedding."
-    - source: "Lemma 5 (Punctured Triangular Grid S_K): for every j >= 2 (n = 12j + 11), rational non-collinear configuration with exact maximum 6j + 5"
+    - source: "Lemma 5 (Explicit Punctured Triangular Grid S_K and Rational Image): for every j >= 2 (K = 2j + 2, n = 12j + 11), the explicitly defined grid S_K j in RP^2 is Proper, NonCollinear, has cardinality 12j + 11, attains exact projective maximum 6j + 5 at (1, 0, -Kval j), and admits an incidence-preserving rational Euclidean embedding into Q^2 subset R^2 with exact maximum 6j + 5"
+      lean: "StrongDiracChallenge.r15_2_1_S_K_tight"
+      module: "Challenge"
+      status: proved
+      note: "Companion paper Lemma 5 (lem:punctures), tying exact tightness directly to the explicit S_K definition from StrongDirac/R15_2_1.lean and its rational embedding via StrongDirac.ExactEqualities.exists_rational_euclidean_embedding."
+    - source: "Lemma 5 (Existential Rational Corollary): for every j >= 2 (n = 12j + 11), there exists a rational non-collinear set in Q^2 subset R^2 with exact maximum 6j + 5"
       lean: "StrongDiracChallenge.r15_2_1_rational_tight"
       module: "Challenge"
       status: proved
-      note: "Companion paper Lemma 5 (lem:punctures), formalized verbatim via StrongDirac.ExactEqualities.r15_2_1_rational_tight."
-    - source: "Lemma 6 (Soundness of Interval-Hull Certificates): passing certifyTarget bounds projLineCount X (1, q0, c) <= 1 + N1 * t + N0 for all t and valid offsets c"
+      note: "Existential Euclidean corollary of Lemma 5 via StrongDirac.ExactEqualities.r15_2_1_rational_tight."
+    - source: "Lemma 6 (Soundness of Interval-Hull Certificates on Covered Sets): for any Proper projective point set X globally covered by the base class y = q0 * x and the certificate's pencils (hcover), a passing certifyTarget certificate bounds projLineCount X (1, q0, c) <= 1 + N1 * t + N0 for all t and all valid offsets c"
       lean: "StrongDiracChallenge.projLineCount_le_of_certifyTarget"
       module: "Challenge"
       status: proved
-      note: "Companion paper Lemma 6 (lem:hull), formalized verbatim via StrongDirac.HullCert.projLineCount_le_of_certifyTarget."
+      note: "Companion paper Lemma 6 (lem:hull), formalized verbatim via StrongDirac.HullCert.projLineCount_le_of_certifyTarget; requires the explicit global coverage hypothesis hcover ensuring every point of X lies in the base class or one of the certified pencils."
     - source: "Lemma 7 (Collinear Deletion Preservation): erasing q collinear with p and surviving r in Proper X preserves projLineCount X p"
       lean: "StrongDiracChallenge.projLineCount_erase_eq_of_collinear"
       module: "Challenge"

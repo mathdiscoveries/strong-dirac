@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Int.Interval
 public import Mathlib.Basic.Real.Basic
 import StrongDirac
 
@@ -415,6 +416,63 @@ theorem exists_rational_euclidean_embedding (X : Finset Pt) (hX : Proper X) :
       (NonCollinear X → NonCollinearR2 (X.image φ)) ∧
       (∀ p ∈ X, lineCountR2 (X.image φ) (φ p) = projLineCount X p) :=
   StrongDirac.ExactEqualities.exists_rational_euclidean_embedding X hX
+
+def Kval (j : ℕ) : ℤ := 2 * (j : ℤ) + 2
+
+def Jset (K : ℤ) : Finset ℤ :=
+  (((Finset.Icc (-K) K).erase (K - 1)).erase (1 - K)).erase 1
+
+def JZset (K : ℤ) : Finset ℤ :=
+  ((Finset.Icc (-K) K).erase (K - 1)).erase (1 - K)
+
+def Xpts (K : ℤ) : Finset Pt := (Jset K).image (fun c => (1, 0, -c))
+
+def Ypts (K : ℤ) : Finset Pt := (Jset K).image (fun c => (0, 1, -c))
+
+def Zpts (K : ℤ) : Finset Pt := (JZset K).image (fun c => (1, 1, -c))
+
+def Mpts : Finset Pt := {(1, -1, 0), (1, 2, 0), (2, 1, 0), (0, 0, 1)}
+
+def S_K (j : ℕ) : Finset Pt :=
+  let K := Kval j
+  Xpts K ∪ Ypts K ∪ Zpts K ∪ Mpts
+
+theorem r15_2_1_S_K_tight {j : ℕ} (hj : 2 ≤ j) :
+    Proper (S_K j) ∧
+    (S_K j).card = 12 * j + 11 ∧
+    NonCollinear (S_K j) ∧
+    (∀ a ∈ S_K j, projLineCount (S_K j) a ≤ 6 * j + 5) ∧
+    ((1, 0, -Kval j) ∈ S_K j ∧ projLineCount (S_K j) (1, 0, -Kval j) = 6 * j + 5) ∧
+    (∃ φ : Pt → ℝ × ℝ,
+      let P := (S_K j).image φ
+      IsRationalSet P ∧
+      P.card = 12 * j + 11 ∧
+      NonCollinearR2 P ∧
+      (∀ p ∈ S_K j, lineCountR2 P (φ p) = projLineCount (S_K j) p) ∧
+      (∀ a ∈ P, lineCountR2 P a ≤ 6 * j + 5) ∧
+      (∃ a ∈ P, lineCountR2 P a = 6 * j + 5)) := by
+  have hK : 6 ≤ StrongDirac.R15.Kval j := by unfold StrongDirac.R15.Kval; omega
+  have hmem : (1, 0, -Kval j) ∈ S_K j :=
+    StrongDirac.R15.mem_S_K_iff.mpr
+      (Or.inl ⟨StrongDirac.R15.Kval j, StrongDirac.R15.mem_Jset_iff.mpr (by omega), rfl⟩)
+  have hprop : Proper (S_K j) := StrongDirac.R15.S_K_proper j
+  have hcard : (S_K j).card = 12 * j + 11 := StrongDirac.R15.S_K_card hj
+  have hnc : NonCollinear (S_K j) := StrongDirac.R15.S_K_nonCollinear hj
+  have hle : ∀ a ∈ S_K j, projLineCount (S_K j) a ≤ 6 * j + 5 := StrongDirac.R15.S_K_lineCount_le hj
+  have htop : projLineCount (S_K j) (1, 0, -Kval j) = 6 * j + 5 :=
+    StrongDirac.TightnessAndMod12.S_K_top_lineCount hj
+  refine ⟨hprop, hcard, hnc, hle, ⟨hmem, htop⟩, ?_⟩
+  rcases StrongDirac.ExactEqualities.exists_rational_euclidean_embedding (S_K j) hprop with
+    ⟨φ, hrat, _, hφcard, hφnc, hφcnt⟩
+  refine ⟨φ, ?_, hφcard.trans hcard, hφnc hnc, hφcnt, ?_, ?_⟩
+  · intro a ha
+    rcases Finset.mem_image.mp ha with ⟨p, hp, rfl⟩
+    exact hrat p hp
+  · intro a ha
+    rcases Finset.mem_image.mp ha with ⟨p, hp, rfl⟩
+    exact (hφcnt p hp).trans_le (hle p hp)
+  · refine ⟨φ (1, 0, -Kval j), Finset.mem_image_of_mem _ hmem, ?_⟩
+    exact (hφcnt _ hmem).trans htop
 
 theorem r15_2_1_rational_tight {j : ℕ} (hj : 2 ≤ j) :
     ∃ P : Finset (ℝ × ℝ),

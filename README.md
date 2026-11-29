@@ -9,7 +9,7 @@ Main results: 7 of 7 in pure-kernel Lean 4 (100%, all 7 compared in Palomar; 0 c
 Unconditional Lean 4 (`v4.35.0`) + Mathlib formalization in the Euclidean plane
 $\mathbb{R}^2$ and projective plane $\mathbb{R}\mathbb{P}^2$ comparing all 7
 main results of the companion paper together with the 6 earlier v2 Euclidean
-comparison statements (13 compared theorems in `Challenge.lean` / `Solution.lean`):
+comparison statements (14 compared theorems in `Challenge.lean` / `Solution.lean`):
 
 1. **Theorem 1 (`thm_half`):** Every $n \ge 8$ admits a non-collinear $n$-point
    set in $\mathbb{R}^2$ with every point on at most $\lfloor n/2 \rfloor$
@@ -30,10 +30,13 @@ comparison statements (13 compared theorems in `Challenge.lean` / `Solution.lean
    Family $A(s)$ ($s \ge 0$, $n = 60s + 53$) attaining exact maximum
    $30s + 24 = (n - 5)/2$ (deficit $5/2$).
 4. **Lemmas 4–7:** Rational projective-to-Euclidean embedding
-   (`exists_rational_euclidean_embedding`), rational exact tightness of the
-   punctured triangular grid $S_K$ (`r15_2_1_rational_tight`), soundness of the
-   finite interval-hull convexity certificate checker
-   (`projLineCount_le_of_certifyTarget`), and collinear deletion preservation
+   (`exists_rational_euclidean_embedding`), exact projective and rational
+   tightness directly on the explicitly defined punctured triangular grid $S_K$
+   (`r15_2_1_S_K_tight`, with existential Euclidean corollary
+   `r15_2_1_rational_tight`), soundness of the finite interval-hull convexity
+   certificate checker (`projLineCount_le_of_certifyTarget`, for every `Proper`
+   point set $X$ globally covered by the base class $y = q_0 x$ and the
+   certificate's pencils `hcover`), and collinear deletion preservation
    (`projLineCount_erase_eq_of_collinear`).
 5. **Preserved v2 Euclidean statements:** `dirac_counterexample_all_ge_8`,
    `dirac_counterexample_all_odd_ge_9`, `familyA_deficit_five_halves`,

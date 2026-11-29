@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Int.Interval
 public import Mathlib.Basic.Real.Basic
 
 /-!
@@ -19,7 +20,7 @@ lines through `p` determined by `X`.
 
 This challenge compares all 7 of 7 main results of the companion paper
 (Theorems 1–2, Proposition 3, and Lemmas 4–7) together with the 6 earlier v2
-Euclidean comparison statements (13 compared theorems in total):
+Euclidean comparison statements (14 compared theorems in total):
 - Earlier v2 Euclidean statements (preserved verbatim):
   `dirac_counterexample_all_ge_8`, `dirac_counterexample_all_odd_ge_9`,
   `familyA_deficit_five_halves`, `familyB_deficit_five_halves`,
@@ -36,11 +37,15 @@ Euclidean comparison statements (13 compared theorems in total):
   4. Lemma 4 (`exists_rational_euclidean_embedding`): every finite `Proper`
      integer projective set embeds into `ℚ² ⊂ ℝ²` preserving cardinality,
      non-collinearity, and every point's exact spanned line count.
-  5. Lemma 5 (`r15_2_1_rational_tight`): rational exact tightness for the
-     punctured triangular grid `S_K` (`j ≥ 2`, `n = 12j + 11`, exact maximum
-     `6j + 5`).
+  5. Lemma 5 (`r15_2_1_S_K_tight` and existential corollary
+     `r15_2_1_rational_tight`): exact tightness directly on the explicitly
+     defined punctured triangular grid `S_K j` (`K = 2j + 2`, `j ≥ 2`,
+     `|S_K j| = 12j + 11`, exact maximum `6j + 5`) and its incidence-preserving
+     rational Euclidean image `(S_K j).image φ ⊂ ℚ² ⊂ ℝ²`.
   6. Lemma 6 (`projLineCount_le_of_certifyTarget`): soundness of the finite
-     interval-hull convexity certificate checker `certifyTarget`.
+     interval-hull convexity certificate checker `certifyTarget` for any
+     `Proper` projective set `X` globally covered by the base class
+     `y = q0 * x` and the certificate's pencils (`hcover`).
   7. Lemma 7 (`projLineCount_erase_eq_of_collinear`): erasing a point `q`
      collinear with `p` and a surviving point `r` preserves `projLineCount X p`.
 -/
@@ -376,10 +381,64 @@ theorem exists_rational_euclidean_embedding (X : Finset Pt) (hX : Proper X) :
       (∀ p ∈ X, lineCountR2 (X.image φ) (φ p) = projLineCount X p) := by
   sorry
 
-/-- Companion Paper Lemma 5:
-For every `j ≥ 2` (`K = 2j + 2 ≥ 6`), the punctured triangular grid `S_K`
-yields a rational non-collinear set `P ⊂ ℚ² ⊂ ℝ²` of `12j + 11` points with
-exact maximum spanned line count `6j + 5`. -/
+/-! ### Explicit Punctured Triangular Grid `S_K` (Companion Paper Lemma 5) -/
+
+/-- Integer parameter `K = 2j + 2` (even, `K ≥ 6` for `j ≥ 2`). -/
+def Kval (j : ℕ) : ℤ := 2 * (j : ℤ) + 2
+
+/-- Index set `J(K) = [-K, K] \ {K - 1, 1 - K, 1}`. -/
+def Jset (K : ℤ) : Finset ℤ :=
+  (((Finset.Icc (-K) K).erase (K - 1)).erase (1 - K)).erase 1
+
+/-- Index set `JZ(K) = [-K, K] \ {K - 1, 1 - K}`. -/
+def JZset (K : ℤ) : Finset ℤ :=
+  ((Finset.Icc (-K) K).erase (K - 1)).erase (1 - K)
+
+/-- `X`-axis points `(1, 0, -c)` for `c ∈ J(K)`. -/
+def Xpts (K : ℤ) : Finset Pt := (Jset K).image (fun c => (1, 0, -c))
+
+/-- `Y`-axis points `(0, 1, -c)` for `c ∈ J(K)`. -/
+def Ypts (K : ℤ) : Finset Pt := (Jset K).image (fun c => (0, 1, -c))
+
+/-- Diagonal points `(1, 1, -c)` for `c ∈ JZ(K)`. -/
+def Zpts (K : ℤ) : Finset Pt := (JZset K).image (fun c => (1, 1, -c))
+
+/-- The four median/infinity points `{(1,-1,0), (1,2,0), (2,1,0), (0,0,1)}`. -/
+def Mpts : Finset Pt := {(1, -1, 0), (1, 2, 0), (2, 1, 0), (0, 0, 1)}
+
+/-- The `R15-2-1` projective punctured triangular grid `S_K` for `K = 2j + 2` (`|S_K j| = 12j + 11`). -/
+def S_K (j : ℕ) : Finset Pt :=
+  let K := Kval j
+  Xpts K ∪ Ypts K ∪ Zpts K ∪ Mpts
+
+/-- Companion Paper Lemma 5 (explicit punctured triangular grid `S_K` and its
+rational Euclidean image): for every `j ≥ 2` (`K = 2j + 2 ≥ 6`), the explicitly
+defined projective grid `S_K j` is `Proper`, `NonCollinear`, has cardinality
+`12j + 11`, has at most `6j + 5` spanned projective lines through every point,
+attains exact maximum `6j + 5` at `(1, 0, -Kval j)`, and admits an
+incidence-preserving rational embedding `φ : Pt → ℝ × ℝ` whose image
+`P = (S_K j).image φ ⊂ ℚ² ⊂ ℝ²` has cardinality `12j + 11`, is non-collinear,
+and attains exact maximum spanned line count `6j + 5`. -/
+theorem r15_2_1_S_K_tight {j : ℕ} (hj : 2 ≤ j) :
+    Proper (S_K j) ∧
+    (S_K j).card = 12 * j + 11 ∧
+    NonCollinear (S_K j) ∧
+    (∀ a ∈ S_K j, projLineCount (S_K j) a ≤ 6 * j + 5) ∧
+    ((1, 0, -Kval j) ∈ S_K j ∧ projLineCount (S_K j) (1, 0, -Kval j) = 6 * j + 5) ∧
+    (∃ φ : Pt → ℝ × ℝ,
+      let P := (S_K j).image φ
+      IsRationalSet P ∧
+      P.card = 12 * j + 11 ∧
+      NonCollinearR2 P ∧
+      (∀ p ∈ S_K j, lineCountR2 P (φ p) = projLineCount (S_K j) p) ∧
+      (∀ a ∈ P, lineCountR2 P a ≤ 6 * j + 5) ∧
+      (∃ a ∈ P, lineCountR2 P a = 6 * j + 5)) := by
+  sorry
+
+/-- Companion Paper Lemma 5 (existential rational corollary):
+for every `j ≥ 2` (`n = 12j + 11`), there exists a rational non-collinear set
+`P ⊂ ℚ² ⊂ ℝ²` of `12j + 11` points with exact maximum spanned line count
+`6j + 5` (witnessed by the rational embedding of `S_K j` in `r15_2_1_S_K_tight`). -/
 theorem r15_2_1_rational_tight {j : ℕ} (hj : 2 ≤ j) :
     ∃ P : Finset (ℝ × ℝ),
       IsRationalSet P ∧
@@ -391,8 +450,10 @@ theorem r15_2_1_rational_tight {j : ℕ} (hj : 2 ≤ j) :
 
 /-- Companion Paper Lemma 6:
 Soundness of the finite interval-hull convexity certificate checker
-`certifyTarget`: any passing certificate bounds `projLineCount X (1, q0, c)` by
-`1 + N1 * t + N0` for all `t : ℕ` and all valid offsets `c`. -/
+`certifyTarget`: for every `Proper` projective point set `X` globally covered
+by the base class `y = q0 * x` and the certificate's pencils (`hcover`), any
+passing certificate bounds `projLineCount X (1, q0, c)` by `1 + N1 * t + N0`
+for all `t : ℕ` and all valid offsets `c`. -/
 theorem projLineCount_le_of_certifyTarget
     {q0 : ℤ} {Lam : ℕ} {pencils : List Pencil}
     {rho0 TB1 TB0 Qc Qt N1 N0 : ℕ}

@@ -12,6 +12,7 @@
     "StrongDiracChallenge.thm_knights",
     "StrongDiracChallenge.familyA_odd_rational_exact",
     "StrongDiracChallenge.exists_rational_euclidean_embedding",
+    "StrongDiracChallenge.r15_2_1_S_K_tight",
     "StrongDiracChallenge.r15_2_1_rational_tight",
     "StrongDiracChallenge.projLineCount_le_of_certifyTarget",
     "StrongDiracChallenge.projLineCount_erase_eq_of_collinear"
