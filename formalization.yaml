@@ -16,8 +16,8 @@ project:
     deletion preservation.
     Main results: 7 of 7 in pure-kernel Lean 4 (100%, all 7 compared in
     Palomar; Conjecture 8 open). Abstract claims: 6 of 6 (100%).
-    AI research agents built and directed by Tyler B. Hughes generated and
-    checked this work; no human mathematician has yet refereed the proof.
+    Generated and checked by AI research agents; no human mathematician has yet
+    refereed the proof.
     Companion paper and verification archive:
     https://mathdiscoveries.org/results/few-lines-through-every-point.
   authors:
