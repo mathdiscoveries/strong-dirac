@@ -536,7 +536,7 @@ alignment:
       module: "Challenge"
       status: proved
       note: "Companion paper Lemma 4 (lem:rational-lift), formalized verbatim via StrongDirac.ExactEqualities.exists_rational_euclidean_embedding."
-    - source: "Lemma 5 (Explicit Punctured Triangular Grid S_K and Rational Image): for every j >= 2 (K = 2j + 2, n = 12j + 11), the explicitly defined grid S_K j in RP^2 is Proper, NonCollinear, has cardinality 12j + 11, attains exact projective maximum 6j + 5 at (1, 0, -Kval j), and admits an incidence-preserving rational Euclidean embedding into Q^2 subset R^2 with exact maximum 6j + 5"
+    - source: "Lemma 5 (Explicit Punctured Triangular Grid S_K and Rational Image): for every j >= 2 (K = 2j + 2, n = 12j + 11), the explicitly defined grid S_K j in RP^2 is Proper, NonCollinear, has cardinality 12j + 11, attains exact projective maximum 6j + 5 at (1, 0, -Kval j), and admits a cardinality-, non-collinearity-, and line-count-preserving rational Euclidean embedding into Q^2 subset R^2 with exact maximum 6j + 5"
       lean: "StrongDiracChallenge.r15_2_1_S_K_tight"
       module: "Challenge"
       status: proved

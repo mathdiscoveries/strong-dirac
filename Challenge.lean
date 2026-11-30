@@ -40,7 +40,8 @@ Euclidean comparison statements (14 compared theorems in total):
   5. Lemma 5 (`r15_2_1_S_K_tight` and existential corollary
      `r15_2_1_rational_tight`): exact tightness directly on the explicitly
      defined punctured triangular grid `S_K j` (`K = 2j + 2`, `j ≥ 2`,
-     `|S_K j| = 12j + 11`, exact maximum `6j + 5`) and its incidence-preserving
+     `|S_K j| = 12j + 11`, exact maximum `6j + 5`) and its cardinality-,
+     non-collinearity-, and line-count-preserving
      rational Euclidean image `(S_K j).image φ ⊂ ℚ² ⊂ ℝ²`.
   6. Lemma 6 (`projLineCount_le_of_certifyTarget`): soundness of the finite
      interval-hull convexity certificate checker `certifyTarget` for any
@@ -415,8 +416,8 @@ def S_K (j : ℕ) : Finset Pt :=
 rational Euclidean image): for every `j ≥ 2` (`K = 2j + 2 ≥ 6`), the explicitly
 defined projective grid `S_K j` is `Proper`, `NonCollinear`, has cardinality
 `12j + 11`, has at most `6j + 5` spanned projective lines through every point,
-attains exact maximum `6j + 5` at `(1, 0, -Kval j)`, and admits an
-incidence-preserving rational embedding `φ : Pt → ℝ × ℝ` whose image
+attains exact maximum `6j + 5` at `(1, 0, -Kval j)`, and admits a
+cardinality-, non-collinearity-, and line-count-preserving rational embedding `φ : Pt → ℝ × ℝ` whose image
 `P = (S_K j).image φ ⊂ ℚ² ⊂ ℝ²` has cardinality `12j + 11`, is non-collinear,
 and attains exact maximum spanned line count `6j + 5`. -/
 theorem r15_2_1_S_K_tight {j : ℕ} (hj : 2 ≤ j) :
