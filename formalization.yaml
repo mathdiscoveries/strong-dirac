@@ -395,9 +395,9 @@ sources:
   - title: "Real Point Sets with Few Lines Through Every Point: All n >= 8 and Twelve Modulo-60 Families"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/few-lines-through-every-point"
+    id: "https://doi.org/10.5281/zenodo.24672909"
     type: paper
-    location: "https://mathdiscoveries.org/results/few-lines-through-every-point"
+    location: "https://doi.org/10.5281/zenodo.24672909"
     relationship: formalizes
     author_endorsement: participated
     note: >-
@@ -425,6 +425,7 @@ sources:
       was read. AI research agents built
       and directed by Tyler B. Hughes generated and checked this work. No human
       mathematician has yet refereed the proof.
+      Companion page: https://mathdiscoveries.org/results/few-lines-through-every-point.
 
 related_formalizations: []
 
