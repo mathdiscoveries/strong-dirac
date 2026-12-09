@@ -16,7 +16,7 @@ project:
     deletion preservation.
     Main results: 7 of 7 in pure-kernel Lean 4 (100%, all 7 compared in
     Palomar; Conjecture 8 open). Abstract claims: 6 of 6 (100%).
-    Generated and checked by AI research agents; no human mathematician has yet
+    Generated and checked by AI systems; no human mathematician has yet
     refereed the proof.
     Companion paper and verification archive:
     https://mathdiscoveries.org/results/few-lines-through-every-point.
@@ -422,7 +422,7 @@ sources:
       (2004) only Chapter 5 (pp. 69-86, with a full-text search of the
       whole book), of Brass-Moser-Pach (2005) only p. 313 and of
       Grunbaum (1972) only pp. 16-25 were read, and Dirac (1951)
-      was read. AI research agents built
+      was read. AI systems built
       and directed by Tyler B. Hughes generated and checked this work. No human
       mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/few-lines-through-every-point.
@@ -468,7 +468,7 @@ automation:
   spend_usd: "not tracked"
   notes: >-
     The constructions and proofs of the companion paper and this Lean 4
-    formalization were produced by AI research agents built and directed by
+    formalization were produced by AI systems built and directed by
     Tyler B. Hughes. No human
     mathematician has yet refereed the proof.
 
