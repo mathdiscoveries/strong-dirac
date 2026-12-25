@@ -1,0 +1,19 @@
+Section 1 Python box executed verbatim: r(x=7) = 24 on A(0) (n=53).
+Exceptional (n, t): [(10, 5), (11, 5), (14, 6), (15, 6), (22, 11), (23, 10), (26, 13), (27, 13)]
+Square grids u=1..4, full grids k=1..5, four deletions k=3..5, punctured even K=6..18: PASS
+A(0): 53 lines, 28 with 24 vertices; x=7 multiplicities [(2, 9), (3, 10), (4, 4), (12, 1)]
+All 12 proved-range knight rows checked through s=3; B(0)\D_4 attains 31 at n=65,64; excluded starts C(0)=29, A(0..1)\D_8=23,52, A(0..1)\D_4=24,54.
+36 hull certificates verified: 2984 + 4432 = 7416 cells; 4 lowered bounds rejected.
+Representative A even-s diagonal cell c=0 mod 12, t=3: H = [111, 121, 137, 161, 189]
+Every s >= 1, B minus 8: ordinary partners {'a': 4, 'e': 2, 'b': 4, 'm': 4, 'm-4': 2}
+Every s >= 1, B minus 4: ordinary partners {'a': 2, 'e': 0, 'b': 2, 'm': 1, 'm-2': 2}
+Every s >= 2, A minus 8: ordinary partners {'a': 4, 'e': 4, 'b': 4, 'm': 3}
+Every s >= 2, A minus 4: ordinary partners {'a': 2, 'e': 2, 'b': 2, 'm': 1, 'm-2': 2}
+Every s >= 1, B minus 4: x+2y=m has 30s+31 vertices; 12 residues, last stable-order threshold 1.
+Every s >= 2, A minus 8: x+2y=m has 30s+21 vertices; 12 residues, last stable-order threshold 1.
+Every s >= 2, A minus 4: x+2y=m has 30s+23 vertices; 12 residues, last stable-order threshold 1.
+All ordered real widths: 154 chamber vertex evaluations.
+Boundary rates at (9, 3, 8, 5): ['30', '30', '30', '30'], gaps=(0, 0, 0)
+Boundary rates at (41, 4, 20, 11): ['98', '80', '79', '459/5'], gaps=(22, 10, 0)
+Boundary-rate formulas: 1820 ordered widths in both parity phases.
+All checks passed.
