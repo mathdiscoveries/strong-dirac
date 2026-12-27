@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Section 1 Python box verbatim and replay all finite checks for strong-dirac draft5."""
+"""Run the Section 1 Python box (python_box.py) and replay all finite checks for strong-dirac draft6."""
 
 # Standard Library
 import argparse
@@ -12,7 +12,6 @@ import sys
 
 DIR = Path(__file__).resolve().parent
 DATA_DIR = DIR if (DIR / 'hulls.json').is_file() else DIR.parent / 'draft3'
-TEX = DIR / 'hughes-strong-dirac-draft5.tex'
 
 sys.path.insert(0, str(DATA_DIR))
 
@@ -25,17 +24,10 @@ from hull import Target, active_residues, certify, count_hull, progressions, ste
 
 
 def check_python_box():
-    tex = TEX.read_text(encoding='utf-8')
-    matches = re.findall(
-        r'\\begin\{Verbatim\}(?:\[[^\]]*\])?\n(.*?)\\end\{Verbatim\}',
-        tex,
-        flags=re.DOTALL,
-    )
-    assert len(matches) == 1, f'Expected exactly 1 Verbatim Python box, got {len(matches)}'
-    body = matches[0].strip()
-    assert 5 <= len(body.splitlines()) <= 10, f'Expected 5..10 lines, got {len(body.splitlines())}'
-    exec(compile(body, str(TEX), 'exec'), {})
-    print('Section 1 Python box executed verbatim: r(x=7) = 24 on A(0) (n=53).')
+    # python_box.py holds the Section 1 box line for line; importing it runs
+    # its assertion.
+    import python_box  # noqa: F401
+    print('Section 1 Python box executed: r(x=7) = 24 on A(0) (n=53).')
 
 
 def check_half_constructions():

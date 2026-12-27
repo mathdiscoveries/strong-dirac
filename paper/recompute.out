@@ -1,4 +1,4 @@
-Section 1 Python box executed verbatim: r(x=7) = 24 on A(0) (n=53).
+Section 1 Python box executed: r(x=7) = 24 on A(0) (n=53).
 Exceptional (n, t): [(10, 5), (11, 5), (14, 6), (15, 6), (22, 11), (23, 10), (26, 13), (27, 13)]
 Square grids u=1..4, full grids k=1..5, four deletions k=3..5, punctured even K=6..18: PASS
 A(0): 53 lines, 28 with 24 vertices; x=7 multiplicities [(2, 9), (3, 10), (4, 4), (12, 1)]
