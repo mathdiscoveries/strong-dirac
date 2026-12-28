@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Section 1 Python box (python_box.py) and replay all finite checks for strong-dirac draft6."""
+"""Run the Section 1 Python box (python_box.py) and replay all finite checks for strong-dirac draft7."""
 
 # Standard Library
 import argparse
