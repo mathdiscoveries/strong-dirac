@@ -426,6 +426,44 @@ sources:
       and directed by Tyler B. Hughes generated and checked this work. No human
       mathematician has yet refereed the proof.
       Companion page: https://mathdiscoveries.org/results/few-lines-through-every-point.
+  - title: "Progress on Dirac's Conjecture"
+    authors:
+      - "Michael S. Payne"
+      - "David R. Wood"
+    id: "arXiv:1207.3594"
+    type: paper
+    location: "https://arxiv.org/abs/1207.3594"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "A Note on Weak Dirac Conjecture"
+    authors:
+      - "Zeye Han"
+    id: "arXiv:1701.06266"
+    type: paper
+    location: "https://arxiv.org/abs/1701.06266"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Ordinary lines, point degrees, and matroid density"
+    authors:
+      - "Matthew E. Kroeker"
+      - "Ben Lund"
+    id: "arXiv:2610.21415"
+    type: paper
+    location: "https://arxiv.org/abs/2610.21415"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On Guarding Line Arrangements"
+    authors:
+      - "Valentin Brimkov"
+    id: "arXiv:2611.02046"
+    type: paper
+    location: "https://arxiv.org/abs/2611.02046"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations: []
 
